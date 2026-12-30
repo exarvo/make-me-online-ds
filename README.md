@@ -161,6 +161,27 @@ uv run pyinstaller MakeMeOnline.spec   # build dist\MakeMeOnline.exe
 Formatting, linting, type-checking and tests also work in WSL. Running the app and
 building the `.exe` need Windows.
 
+### Makefile commands
+
+If you have GNU `make` (e.g. in WSL or via MSYS2/Chocolatey on Windows), you can use
+the `Makefile` shortcuts instead:
+
+| Command | What it does |
+| --- | --- |
+| `make help` | List all available targets (default) |
+| `make sync` | Create or update the virtual environment (`uv sync`) |
+| `make run` | Run the app from source (Windows) |
+| `make format` | Format code with `ruff` |
+| `make format-check` | Check formatting without modifying files |
+| `make lint` | Lint code with `ruff` |
+| `make typecheck` | Type-check code with `ty` |
+| `make test` | Run the test suite with `pytest` |
+| `make check` | Run `format-check`, `lint`, `typecheck`, and `test` |
+| `make build` | Build `dist/MakeMeOnline.exe` with PyInstaller (Windows) |
+| `make icons` | Regenerate tray and app icons via `tools/render_icons.py` |
+| `make measure` | Measure CPU and memory usage of the running app (Windows) |
+| `make clean` | Remove `build/`, `dist/`, `.pytest_cache/`, and `.ruff_cache/` |
+
 ### Use one checkout from both WSL and Windows
 
 Windows and Linux can't share a `.venv`. If the repo is in WSL, give Windows its own
